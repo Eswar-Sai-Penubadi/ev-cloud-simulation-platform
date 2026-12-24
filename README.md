@@ -89,6 +89,12 @@ The API returns HTTP `202 Accepted` with a `runId`. Follow that ID through `QUEU
 
 Choose `city` or `highway` and a duration from 60 to 7,200 seconds. Fault options are `none`, `poor_cooling`, `cell_imbalance` and `sensor_drift`. See [ScenarioRequest.java](api/src/main/java/com/simplatform/api/model/ScenarioRequest.java) for the remaining bounds.
 
+## Recovering interrupted jobs
+
+Redis wakes workers. A conditional DynamoDB update assigns a 120-second lease, and only its current owner can complete the job. Every 30 seconds workers also scan for stranded queue entries and expired leases. A repeated delivery cannot claim a completed job. A conditional S3 write protects an existing result if a worker exits after uploading it.
+
+This is an at-least-once design. A long drive can be computed twice if it exceeds the lease. A larger deployment would need lease renewal, bounded retries and an indexed recovery queue in place of table scans.
+
 ## Tests
 
 ```bash
@@ -107,6 +113,6 @@ To compare worker counts, use `docker compose up -d --scale worker=4` and repeat
 - Compose binds services to localhost. It exposes the dashboard on 5173, API on 8080, analysis on 5001, Redis on 6379 and LocalStack on 4566. The [Compose file](docker-compose.yml) initializes the `sim-data` bucket and `sim_runs` table.
 - Summaries use local rules by default. Enabling the optional Anthropic integration sends computed metrics and flags to that provider. Keep any API key outside version control.
 - The Kubernetes examples cover part of the stack. Compose is the complete local setup, including the dashboard, storage initialization and analysis service.
-- A worker crash after dequeue can strand a run. A shared deployment would also need authentication, access controls and a recovery process. The simulation is intended for software experiments and has no vehicle-level validation.
+- A shared deployment would need authentication and access controls. The simulation is intended for software experiments and has no vehicle-level validation.
 
 **Related project** · [EV Risk Advisor](https://github.com/Eswar-Sai-Penubadi/ev-risk-advisor) predicts a scenario's risk label before running a similar drive model.
