@@ -1,0 +1,11 @@
+{
+  "name": "City drive with a 2-degree climb",
+  "duration_s": 1800,
+  "profile": "city",
+  "mass_kg": 1500,
+  "payload_kg": 200,
+  "slope_deg": 2,
+  "ambient_c": 30,
+  "battery_kwh": 40,
+  "fault": "none"
+}

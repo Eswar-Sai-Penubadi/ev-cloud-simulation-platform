@@ -1,0 +1,13 @@
+{
+  "scenario_name": "City drive with a 2-degree climb",
+  "duration_s": 1800,
+  "sample_count": 1800,
+  "distance_km": 15.144,
+  "soc_start": 0.99904,
+  "soc_end": 0.89934,
+  "soc_used_pct": 9.97,
+  "estimated_energy_kwh": 3.988,
+  "wh_per_km": 263.3,
+  "peak_temp_c": 31.756,
+  "minimum_voltage_v": 329.19
+}

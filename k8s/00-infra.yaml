@@ -1,0 +1,68 @@
+apiVersion: v1
+kind: Namespace
+metadata: { name: sim }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: redis, namespace: sim }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: redis } }
+  template:
+    metadata: { labels: { app: redis } }
+    spec:
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          ports: [{ containerPort: 6379 }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: redis, namespace: sim }
+spec:
+  selector: { app: redis }
+  ports: [{ port: 6379 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: localstack, namespace: sim }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: localstack } }
+  template:
+    metadata: { labels: { app: localstack } }
+    spec:
+      containers:
+        - name: localstack
+          image: localstack/localstack:3.8
+          env: [{ name: SERVICES, value: 's3,dynamodb' }, { name: AWS_DEFAULT_REGION, value: ap-south-1 }]
+          ports: [{ containerPort: 4566 }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: localstack, namespace: sim }
+spec:
+  selector: { app: localstack }
+  ports: [{ port: 4566 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: redis-worker, namespace: sim }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: redis-worker } }
+  template:
+    metadata: { labels: { app: redis-worker } }
+    spec:
+      containers:
+        - name: worker
+          image: sim-worker:1.0
+          imagePullPolicy: IfNotPresent
+          env:
+            - { name: REDIS_URL, value: redis://redis:6379 }
+            - { name: AWS_ENDPOINT_URL, value: http://localstack:4566 }
+            - { name: AWS_ACCESS_KEY_ID, value: test }
+            - { name: AWS_SECRET_ACCESS_KEY, value: test }
+            - { name: AWS_REGION, value: ap-south-1 }
+            - { name: BUCKET, value: sim-data }
+            - { name: TABLE, value: sim_runs }

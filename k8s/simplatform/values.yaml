@@ -1,0 +1,14 @@
+api:
+  image: sim-api:1.0
+  replicas: 1
+worker:
+  image: sim-worker:1.0
+  replicas: 2
+  namespace: sim
+aws:
+  endpoint: http://localstack:4566
+  region: ap-south-1
+  bucket: sim-data
+  table: sim_runs
+redis:
+  host: redis

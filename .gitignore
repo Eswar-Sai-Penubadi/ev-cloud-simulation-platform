@@ -1,0 +1,27 @@
+# Local configuration and editor files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+.idea/
+.vscode/
+*.bak
+*.port-backup
+*.log
+
+# Local builds and dependencies
+node_modules/
+dist/
+target/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Generated simulation output and local state
+/results/
+localstack-data/
