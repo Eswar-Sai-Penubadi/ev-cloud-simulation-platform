@@ -1,6 +1,10 @@
 # EV Cloud Simulation Platform
 
+[**Compare payloads**](https://eswar-sai-penubadi.github.io/Eswar-Sai-Penubadi/#drive) · [Dashboard screenshot](https://github.com/Eswar-Sai-Penubadi/ev-cloud-simulation-platform/releases/download/v1.0.0/dashboard.png) · [Release v1.0.0](https://github.com/Eswar-Sai-Penubadi/ev-cloud-simulation-platform/releases/tag/v1.0.0)
+
 Run electric vehicle scenarios in parallel and explore the telemetry in a React dashboard. A Spring Boot API accepts each request immediately, while Python workers run the drive model in the background. Docker Compose runs the full stack locally with Redis and LocalStack.
+
+![EV simulation dashboard with a completed drive and telemetry](https://github.com/Eswar-Sai-Penubadi/ev-cloud-simulation-platform/releases/download/v1.0.0/dashboard.png)
 
 [Quick start](#quick-start) · [Sample results](#sample-results) · [Architecture](#architecture) · [REST API](#rest-api) · [Tests](#tests)
 
@@ -98,7 +102,7 @@ This is an at-least-once design. A long drive can be computed twice if it exceed
 ## Tests
 
 ```bash
-# Standard library only
+# After installing backend/requirements.txt
 python3 -m unittest discover -s tests -v
 
 # With the stack running, Bash, curl and Python 3
